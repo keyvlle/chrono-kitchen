@@ -1,0 +1,510 @@
+[gd_scene format=3 uid="uid://dmv72xqopk81"]
+
+[ext_resource type="Script" uid="uid://bnttcbvrx2qnm" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/environment/Main_Menu_Background_Pixel.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cckrhe6pejyro" path="res://assets/ui/chrono_kitchen_logo.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/generated/icon_cook_p34.png" id="4_cook_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/generated/icon_settings_p34.png" id="5_settings_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/generated/icon_exit_p34.png" id="6_close_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/generated/icon_back_p34.png" id="7_back_icon"]
+
+[ext_resource type="Theme" path="res://assets/ui/theme/chrono_kitchen_theme.tres" id="theme_p33"]
+[ext_resource type="Script" path="res://scripts/free_layout_slot.gd" id="free_slot"]
+
+[node name="MainMenu" type="Control"]
+theme = ExtResource("theme_p33")
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KitchenBackground" type="TextureRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundDim" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.08, 0.45)
+
+[node name="MenuContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -230.0
+offset_right = 300.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="EditableSlot_LogoRect" type="Control" parent="MenuContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(400, 148)
+size_flags_horizontal = 4
+script = ExtResource("free_slot")
+
+[node name="LogoRect" type="TextureRect" parent="MenuContainer/EditableSlot_LogoRect"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 148)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EditableSlot_SubtitleLabel" type="Control" parent="MenuContainer"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="SubtitleLabel" type="Label" parent="MenuContainer/EditableSlot_SubtitleLabel"]
+theme_type_variation = "ChronoBodyLabel"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "Every second matters. Every mistake teaches you."
+horizontal_alignment = 1
+
+[node name="EditableSlot_Spacer" type="Control" parent="MenuContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+script = ExtResource("free_slot")
+
+[node name="Spacer" type="Control" parent="MenuContainer/EditableSlot_Spacer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_ButtonsVBox" type="Control" parent="MenuContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("free_slot")
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="MenuContainer/EditableSlot_ButtonsVBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="EditableSlot_StartButton" type="Control" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 48)
+script = ExtResource("free_slot")
+
+[node name="StartButton" type="Button" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox/EditableSlot_StartButton"]
+theme_type_variation = "ChronoPrimaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "START"
+icon = ExtResource("4_cook_icon")
+alignment = 1
+icon_max_width = 28
+icon_alignment = 0
+expand_icon = false
+
+[node name="EditableSlot_SettingsButton" type="Control" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 48)
+script = ExtResource("free_slot")
+
+[node name="SettingsButton" type="Button" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox/EditableSlot_SettingsButton"]
+theme_type_variation = "ChronoSecondaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "SETTINGS"
+icon = ExtResource("5_settings_icon")
+alignment = 1
+icon_max_width = 28
+icon_alignment = 0
+expand_icon = false
+
+[node name="EditableSlot_ExitButton" type="Control" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 48)
+script = ExtResource("free_slot")
+
+[node name="ExitButton" type="Button" parent="MenuContainer/EditableSlot_ButtonsVBox/ButtonsVBox/EditableSlot_ExitButton"]
+theme_type_variation = "ChronoSecondaryButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 48)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "EXIT"
+icon = ExtResource("6_close_icon")
+alignment = 1
+icon_max_width = 28
+icon_alignment = 0
+expand_icon = false
+
+[node name="EditableSlot_ResetSpacer" type="Control" parent="MenuContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+script = ExtResource("free_slot")
+
+[node name="ResetSpacer" type="Control" parent="MenuContainer/EditableSlot_ResetSpacer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_ResetProgressButton" type="Control" parent="MenuContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(210, 40)
+size_flags_horizontal = 4
+script = ExtResource("free_slot")
+
+[node name="ResetProgressButton" type="Button" parent="MenuContainer/EditableSlot_ResetProgressButton"]
+theme_type_variation = "ChronoDangerButton"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 13
+text = "RESET PROGRESS"
+alignment = 1
+
+[node name="ResetProgressDialog" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Reset Progress?"
+dialog_text = "This will reset unlocked levels, completion records, and best qualities. Your story intro preference will be kept."
+ok_button_text = "RESET PROGRESS"
+
+[node name="SettingsDimmer" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.035, 0.045, 0.06, 0.58)
+
+[node name="SettingsModal" type="PanelContainer" parent="."]
+theme_type_variation = "ChronoPanelConfirmation"
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -140.0
+offset_right = 220.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_Margin" type="Control" parent="SettingsModal"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="Margin" type="MarginContainer" parent="SettingsModal/EditableSlot_Margin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="EditableSlot_VBox" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="VBox" type="VBoxContainer" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="EditableSlot_SettingsTitle" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="SettingsTitle" type="Label" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_SettingsTitle"]
+theme_type_variation = "ChronoHeadlineLabel"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="EditableSlot_VolumeContainer" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="VolumeContainer" type="VBoxContainer" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="EditableSlot_VolumeLabelRow" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="VolumeLabelRow" type="HBoxContainer" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeLabelRow"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_VolumeLabel" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeLabelRow/VolumeLabelRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="VolumeLabel" type="Label" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeLabelRow/VolumeLabelRow/EditableSlot_VolumeLabel"]
+theme_type_variation = "ChronoBodyLabel"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Master Volume"
+
+[node name="EditableSlot_VolumeValueLabel" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeLabelRow/VolumeLabelRow"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="VolumeValueLabel" type="Label" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeLabelRow/VolumeLabelRow/EditableSlot_VolumeValueLabel"]
+theme_type_variation = "ChronoMetadataLabel"
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 14
+text = "100%"
+
+[node name="EditableSlot_VolumeSlider" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer"]
+layout_mode = 2
+
+script = ExtResource("free_slot")
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_VolumeContainer/VolumeContainer/EditableSlot_VolumeSlider"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+
+[node name="EditableSlot_Spacer" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("free_slot")
+
+[node name="Spacer" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_Spacer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="EditableSlot_SettingsBackButton" type="Control" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(160, 40)
+size_flags_horizontal = 4
+script = ExtResource("free_slot")
+
+[node name="SettingsBackButton" type="Button" parent="SettingsModal/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_SettingsBackButton"]
+theme_type_variation = "ChronoPrimaryButton"
+icon = ExtResource("7_back_icon")
+icon_alignment = 0
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 14
+text = "BACK"
+

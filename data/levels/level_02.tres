@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LevelConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_config.gd" id="1_cfg"]
+
+[resource]
+script = ExtResource("1_cfg")
+id = "level_02"
+display_name = "LEVEL 2 — DOUBLE HARVEST"
+difficulty = "Medium"
+description = "Coordinate Radish and Mushroom. Use phase-locking with PREP and COMBINE at target stages."
+recipe_id = "RECIPE_002"
+initial_chrono_energy = 3
+limited_resources = false
+allow_recipe_switch = false
+tutorial_enabled = true

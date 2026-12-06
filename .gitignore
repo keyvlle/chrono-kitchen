@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+.godot_profile/
+/android/
+
+# Local backups and generated runtime/import logs
+*.bak
+*.bak_*
+*.log
+artifacts/
+.phase34a_runtime/
+.task_report/

@@ -1,0 +1,24 @@
+=== P8.1 ACCEPTANCE TESTS START ===
+Test A & B (Display & Independent Aging): PASSED
+Test C (PREP Select, Phase-Lock & No Time Advance): PASSED
+Test D (COMBINE Blocked Until Prepped): PASSED
+Test E (Valid Combination Recorded): PASSED
+Test F (Duplicate COMBINE Handled Safely): PASSED
+Test G (Action History Logging): PASSED
+Test H (REWIND Restores Both Ingredients, Locks & Flags): PASSED
+Test I (COMMIT Blocked When Unmet): PASSED
+Test J (Double Harvest Valid Cook, Commit & Win): PASSED
+Test K (RETRY Resets Both Without Erasing History): PASSED
+Test L (Recipe 001 Perfect Radish Intact): PASSED
+Test M (UI Nodes & Asset Integration): PASSED
+Test N (Tutorial Progression, Skip & Replay): PASSED
+Test O (Details Panel Toggle): PASSED
+Test P (Return to Menu Confirmation Modal): PASSED
+Test Q (P8 Scenes and Logo Asset Exist): PASSED
+Test R (Mushroom RESTED + Radish MATURE Phase-Lock Scenario): PASSED
+Test S (WAIT Advances Unlocked but Preserves Locked Phase): PASSED
+Test T (Phase Lock REWIND & RETRY Lifecycle): PASSED
+Test U (P8.1 Asset Integrations & Icon Bindings): PASSED
+Test V (Phase 1 Pause Menu & Lock Icons): PASSED
+Test W (Phase 2 Level Progression, Selection & Limited Resources): PASSED
+=== ALL P8 ACCEPTANCE TESTS PASSED ===

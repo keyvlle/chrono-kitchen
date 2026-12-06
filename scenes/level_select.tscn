@@ -1,0 +1,684 @@
+[gd_scene format=3 uid="uid://c5v6yqow18d4r"]
+
+[ext_resource type="Script" uid="uid://dfw6nf2vgym1y" path="res://scripts/level_select.gd" id="1_level_select"]
+[ext_resource type="Texture2D" uid="uid://b3mca8p3i7edu" path="res://assets/environment/Level_Select_Background_Pixel.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://b0yndnlejycxg" path="res://assets/ui/generated/icon_back_p34.png" id="3_back_icon"]
+[ext_resource type="Texture2D" uid="uid://d3qcvx1a7olrh" path="res://assets/ui/generated/decor_separator_pixel.png" id="4_separator"]
+[ext_resource type="Theme" uid="uid://d2p2r1cxjcf3x" path="res://assets/ui/theme/chrono_kitchen_theme.tres" id="5_theme"]
+[ext_resource type="Texture2D" uid="uid://bn46pamhrsnvw" path="res://assets/ui/generated/icon_wait_p34.png" id="6_intro_icon"]
+[ext_resource type="Texture2D" uid="uid://d3vf7p6udsc64" path="res://assets/ui/generated/icon_cook_p34.png" id="7_cook_icon"]
+[ext_resource type="Texture2D" uid="uid://lrp7yjuv76yp" path="res://assets/ui/generated/level_select_card_pixel_v2.png" id="8_level_card"]
+[ext_resource type="Script" uid="uid://ngrlce3hg1vp" path="res://scripts/free_layout_slot.gd" id="free_slot"]
+
+[sub_resource type="StyleBoxFlat" id="card_button_normal"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.47, 0.63, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.34, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="card_button_pressed"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.34, 0.48, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.34, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="card_button_hover"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.58, 0.72, 0.48, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.34, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="card_button_disabled"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.53, 0.56, 0.49, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.34, 0.19, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="card_button_focus"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+bg_color = Color(0.47, 0.63, 0.38, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.65, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="LevelSelect" type="Control" unique_id=1265835904]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+script = ExtResource("1_level_select")
+
+[node name="Background" type="ColorRect" parent="." unique_id=542976640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="KitchenBackground" type="TextureRect" parent="Background" unique_id=1295918517]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundDim" type="ColorRect" parent="Background" unique_id=1222748880]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0.1, 0.07, 0.28)
+
+[node name="MainPanel" type="PanelContainer" parent="." unique_id=1901002446]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.5
+anchor_right = 0.96
+anchor_bottom = 0.5
+offset_top = -300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPanelMain"
+
+[node name="EditableSlot_ContentRoot" type="Control" parent="MainPanel" unique_id=1521595520]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ContentRoot" type="Control" parent="MainPanel/EditableSlot_ContentRoot" unique_id=1742755288]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=1159289128]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.27
+anchor_top = 0.025
+anchor_right = 0.73
+anchor_bottom = 0.11
+offset_left = -7.5167847
+offset_top = -16.2
+offset_right = -7.5167847
+offset_bottom = -16.2
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 24
+text = "STORY MODE | LEVEL SELECTION"
+horizontal_alignment = 1
+
+[node name="ProgressSummaryLabel" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=1097217680]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.11
+anchor_right = 0.62
+anchor_bottom = 0.17
+offset_left = 343.324
+offset_top = -1.4799957
+offset_right = 343.32397
+offset_bottom = -1.4799957
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoMetadataLabel"
+theme_override_font_sizes/font_size = 14
+text = "STORY PROGRESS: 0 / 3 LEVELS COMPLETED"
+
+[node name="ReplayIntroButton" type="Button" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=1672444262]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.64
+anchor_top = 0.145
+anchor_right = 0.82
+anchor_bottom = 0.255
+offset_left = 218.66241
+offset_top = -85.36
+offset_right = 218.66241
+offset_bottom = -85.36
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSecondaryButton"
+theme_override_font_sizes/font_size = 14
+text = "REPLAY INTRO"
+icon = ExtResource("6_intro_icon")
+
+[node name="BackButton" type="Button" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=759997734]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.835
+anchor_top = 0.145
+anchor_right = 0.99
+anchor_bottom = 0.255
+offset_left = -885.9864
+offset_top = -83.36
+offset_right = -885.9864
+offset_bottom = -83.36
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSecondaryButton"
+theme_override_font_sizes/font_size = 14
+text = "MAIN MENU"
+icon = ExtResource("3_back_icon")
+
+[node name="HeaderSeparator" type="TextureRect" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=1444335452]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.275
+anchor_right = 0.82
+anchor_bottom = 0.34
+offset_left = 7.6287994
+offset_top = -58.199997
+offset_right = 7.628784
+offset_bottom = -58.199997
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_separator")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Level1Card" type="TextureRect" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=350596136]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015
+anchor_top = 0.36
+anchor_right = 0.325
+anchor_bottom = 0.99
+offset_left = 22.562399
+offset_top = -60.48001
+offset_right = 22.562378
+offset_bottom = -60.48004
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_level_card")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardContent" type="Control" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card" unique_id=1815210992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0000305
+offset_top = 6.0
+offset_right = 10.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level1Name" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=1934794474]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.07
+anchor_right = 0.925
+anchor_bottom = 0.17
+offset_left = 21.195692
+offset_top = 6.9512024
+offset_right = 21.195679
+offset_bottom = 6.9512024
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 1 | FIRST HARVEST"
+autowrap_mode = 2
+
+[node name="Level1Diff" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=300983501]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.19
+anchor_right = 0.9
+anchor_bottom = 0.255
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "Difficulty: Easy"
+
+[node name="Level1Desc" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=1405564121]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.28
+anchor_right = 0.9
+anchor_bottom = 0.53
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 15
+text = "Learn the fundamentals of ingredient aging and phase timing with Radish. Cook at MATURE for 100 quality."
+autowrap_mode = 3
+
+[node name="Level1Status" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=2091949055]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.605
+anchor_right = 0.9
+anchor_bottom = 0.67
+offset_left = -6.7390594
+offset_top = -5.493164
+offset_right = -6.739044
+offset_bottom = -5.493164
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "STATUS: UNLOCKED"
+autowrap_mode = 2
+
+[node name="Level1Quality" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=2132197501]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.655
+anchor_right = 0.9
+anchor_bottom = 0.72
+offset_left = -6.7390594
+offset_top = -5.493164
+offset_right = -6.739044
+offset_bottom = -5.493164
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoMetadataLabel"
+theme_override_font_sizes/font_size = 14
+text = "Best Quality: None"
+autowrap_mode = 2
+
+[node name="Level1PlayButton" type="Button" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level1Card/CardContent" unique_id=258954565]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.76
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_left = -9.739058
+offset_top = -16.958374
+offset_right = -9.739044
+offset_bottom = -7.055969
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPrimaryButton"
+theme_override_colors/font_disabled_color = Color(0.98, 0.95, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("card_button_normal")
+theme_override_styles/pressed = SubResource("card_button_pressed")
+theme_override_styles/hover = SubResource("card_button_hover")
+theme_override_styles/disabled = SubResource("card_button_disabled")
+theme_override_styles/focus = SubResource("card_button_focus")
+text = "COOK"
+icon = ExtResource("7_cook_icon")
+
+[node name="Level2Card" type="TextureRect" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=2077017935]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.345
+anchor_top = 0.36
+anchor_right = 0.655
+anchor_bottom = 0.99
+offset_left = -6.3048096
+offset_top = -60.48001
+offset_right = -6.3048096
+offset_bottom = -60.48004
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_level_card")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardContent" type="Control" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card" unique_id=1313105351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level2Name" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=631197603]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.07
+anchor_right = 0.925
+anchor_bottom = 0.17
+offset_left = 9.195709
+offset_top = 8.951202
+offset_right = 9.195709
+offset_bottom = 8.951202
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 2 | DOUBLE HARVEST"
+autowrap_mode = 2
+
+[node name="Level2Diff" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=676094725]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.19
+anchor_right = 0.9
+anchor_bottom = 0.255
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "Difficulty: Medium"
+
+[node name="Level2Desc" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=223517765]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.28
+anchor_right = 0.9
+anchor_bottom = 0.53
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 15
+text = "Coordinate Radish and Mushroom. Use phase-locking with PREP and COMBINE at target stages."
+autowrap_mode = 3
+
+[node name="Level2Status" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=1383191571]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.605
+anchor_right = 0.9
+anchor_bottom = 0.67
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "STATUS: LOCKED"
+autowrap_mode = 2
+
+[node name="Level2Quality" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=550890841]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.655
+anchor_right = 0.9
+anchor_bottom = 0.72
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoMetadataLabel"
+theme_override_font_sizes/font_size = 14
+text = "Complete Level 1 to unlock"
+autowrap_mode = 2
+
+[node name="Level2PlayButton" type="Button" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level2Card/CardContent" unique_id=2006457023]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.76
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_left = -5.739044
+offset_top = -11.958374
+offset_right = -5.739044
+offset_bottom = -2.0559692
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPrimaryButton"
+theme_override_colors/font_disabled_color = Color(0.98, 0.95, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("card_button_normal")
+theme_override_styles/pressed = SubResource("card_button_pressed")
+theme_override_styles/hover = SubResource("card_button_hover")
+theme_override_styles/disabled = SubResource("card_button_disabled")
+theme_override_styles/focus = SubResource("card_button_focus")
+disabled = true
+text = "LOCKED"
+icon = ExtResource("7_cook_icon")
+
+[node name="Level3Card" type="TextureRect" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot" unique_id=1251200958]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.675
+anchor_top = 0.36
+anchor_right = 0.985
+anchor_bottom = 0.99
+offset_left = -33.171997
+offset_top = -59.862335
+offset_right = -34.562378
+offset_bottom = -61.4299
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_level_card")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CardContent" type="Control" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card" unique_id=122093888]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 4.382324
+offset_right = 14.0
+offset_bottom = 4.382324
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level3Name" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=76573705]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.07
+anchor_right = 0.925
+anchor_bottom = 0.17
+offset_left = 15.5250225
+offset_top = 5.297699
+offset_right = 15.525024
+offset_bottom = 5.297699
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 18
+text = "LEVEL 3 | CHRONO FEAST"
+autowrap_mode = 2
+
+[node name="Level3Diff" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=479364650]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.19
+anchor_right = 0.9
+anchor_bottom = 0.255
+offset_left = -8.299988
+offset_top = -7.0491333
+offset_right = -8.299988
+offset_bottom = -7.0491333
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "Difficulty: Hard"
+
+[node name="Level3Desc" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=1819423197]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.28
+anchor_right = 0.9
+anchor_bottom = 0.53
+offset_left = -10.299988
+offset_top = -13.809212
+offset_right = -10.299988
+offset_bottom = -5.0317383
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 15
+text = "Prepare Radish at MATURE and Mushroom at RESTED. COMBINE on Turn 5, cook to 100 quality, then COMMIT."
+autowrap_mode = 3
+
+[node name="Level3Status" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=285061602]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.605
+anchor_right = 0.9
+anchor_bottom = 0.67
+offset_left = -2.2999878
+offset_top = -10.498535
+offset_right = -2.2999878
+offset_bottom = -10.498535
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "STATUS: LOCKED"
+autowrap_mode = 2
+
+[node name="Level3Quality" type="Label" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=1237201151]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.655
+anchor_right = 0.9
+anchor_bottom = 0.72
+offset_left = -3.299986
+offset_top = -12.143005
+offset_right = -3.2999878
+offset_bottom = -12.143005
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoMetadataLabel"
+theme_override_font_sizes/font_size = 14
+text = "Complete Level 2 to unlock"
+autowrap_mode = 2
+
+[node name="Level3PlayButton" type="Button" parent="MainPanel/EditableSlot_ContentRoot/ContentRoot/Level3Card/CardContent" unique_id=1584968454]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.76
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_left = -8.299988
+offset_top = -16.196472
+offset_right = -8.299988
+offset_bottom = -5.601074
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPrimaryButton"
+theme_override_colors/font_disabled_color = Color(0.98, 0.95, 0.82, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("card_button_normal")
+theme_override_styles/pressed = SubResource("card_button_pressed")
+theme_override_styles/hover = SubResource("card_button_hover")
+theme_override_styles/disabled = SubResource("card_button_disabled")
+theme_override_styles/focus = SubResource("card_button_focus")
+disabled = true
+text = "LOCKED"
+icon = ExtResource("7_cook_icon")

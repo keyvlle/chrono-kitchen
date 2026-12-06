@@ -1,0 +1,299 @@
+[gd_scene format=3 uid="uid://c851x2p8t74qm"]
+
+[ext_resource type="Script" uid="uid://bl27mqrwtv2oa" path="res://scripts/story_intro.gd" id="1_intro"]
+[ext_resource type="Texture2D" uid="uid://cnpcgok3lev77" path="res://assets/environment/Story_Background_Pixel.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://cq23rcy3em8cy" path="res://assets/characters/milo/milo_happy.png" id="3_milo"]
+[ext_resource type="Texture2D" uid="uid://b64asxnsctwvi" path="res://assets/ui/icons/icon_back.png" id="4_back_icon"]
+[ext_resource type="Texture2D" uid="uid://dobqlhtuh42b4" path="res://assets/ui/icons/icon_cook.png" id="5_continue_icon"]
+[ext_resource type="Script" uid="uid://ngrlce3hg1vp" path="res://scripts/free_layout_slot.gd" id="free_slot"]
+[ext_resource type="Theme" uid="uid://d2p2r1cxjcf3x" path="res://assets/ui/theme/chrono_kitchen_theme.tres" id="theme_p33"]
+
+[node name="StoryIntro" type="Control" unique_id=465756171]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme_p33")
+script = ExtResource("1_intro")
+
+[node name="Background" type="ColorRect" parent="." unique_id=878452926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KitchenBackground" type="TextureRect" parent="Background" unique_id=1030360928]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundDim" type="ColorRect" parent="Background" unique_id=942363483]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.08, 0.55)
+
+[node name="IntroPanel" type="PanelContainer" parent="." unique_id=413473101]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -220.0
+offset_right = 340.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPanelDialogue"
+
+[node name="EditableSlot_Margin" type="Control" parent="IntroPanel" unique_id=250485486]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="Margin" type="MarginContainer" parent="IntroPanel/EditableSlot_Margin" unique_id=1033958083]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="EditableSlot_VBox" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin" unique_id=242568433]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="VBox" type="VBoxContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox" unique_id=1144455557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="EditableSlot_HeaderHBox" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=344776128]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="HeaderHBox" type="HBoxContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox" unique_id=357633997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_PanelTitleLabel" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox" unique_id=1173831768]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="PanelTitleLabel" type="Label" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_PanelTitleLabel" unique_id=1358439552]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 18
+text = "THE STRANGE KITCHEN"
+
+[node name="EditableSlot_SkipButton" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox" unique_id=400699376]
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="SkipButton" type="Button" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_SkipButton" unique_id=1276374626]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 28)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 57.0
+offset_top = -40.0
+offset_right = 57.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "SKIP INTRO"
+
+[node name="EditableSlot_PanelTextLabel" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=24575864]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("free_slot")
+
+[node name="PanelTextLabel" type="Label" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_PanelTextLabel" unique_id=1824063466]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 15
+text = "You are a wandering chef who has awakened in a mysterious kitchen. Something is wrong: the same day keeps repeating."
+autowrap_mode = 2
+
+[node name="EditableSlot_MiloSection" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1472468770]
+visible = false
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="MiloSection" type="PanelContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection" unique_id=1455727195]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPanelMiloHint"
+
+[node name="EditableSlot_MiloMargin" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection" unique_id=2140899753]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="MiloMargin" type="MarginContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin" unique_id=238745534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="EditableSlot_MiloHBox" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin" unique_id=650900315]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="MiloHBox" type="HBoxContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin/EditableSlot_MiloHBox" unique_id=42059446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="EditableSlot_MiloAvatar" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin/EditableSlot_MiloHBox/MiloHBox" unique_id=1589647414]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="MiloAvatar" type="TextureRect" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin/EditableSlot_MiloHBox/MiloHBox/EditableSlot_MiloAvatar" unique_id=53452827]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_milo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EditableSlot_MiloTextLabel" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin/EditableSlot_MiloHBox/MiloHBox" unique_id=240592825]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="MiloTextLabel" type="Label" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_MiloSection/MiloSection/EditableSlot_MiloMargin/MiloMargin/EditableSlot_MiloHBox/MiloHBox/EditableSlot_MiloTextLabel" unique_id=251581487]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "MILO: \"Let's work together to master time!\""
+autowrap_mode = 2
+
+[node name="EditableSlot_NavRow" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1595299414]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="NavRow" type="HBoxContainer" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow" unique_id=728061583]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="EditableSlot_BackButton" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow" unique_id=1945578581]
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="BackButton" type="Button" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow/EditableSlot_BackButton" unique_id=1382413244]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 42)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSecondaryButton"
+theme_override_font_sizes/font_size = 14
+text = " MAIN MENU"
+icon = ExtResource("4_back_icon")
+expand_icon = true
+
+[node name="EditableSlot_ContinueButton" type="Control" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow" unique_id=683424969]
+custom_minimum_size = Vector2(280, 42)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ContinueButton" type="Button" parent="IntroPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow/EditableSlot_ContinueButton" unique_id=1981529500]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 42)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPrimaryButton"
+theme_override_font_sizes/font_size = 14
+text = " CONTINUE"
+icon = ExtResource("5_continue_icon")
+expand_icon = true

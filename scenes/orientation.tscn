@@ -1,0 +1,583 @@
+[gd_scene format=3 uid="uid://bwhl28v6kqep7"]
+
+[ext_resource type="Script" uid="uid://c8lly2m21amx5" path="res://scripts/orientation.gd" id="1_orient"]
+[ext_resource type="Texture2D" uid="uid://cli4oegf4xadp" path="res://assets/environment/Kitchen_Background.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://b64asxnsctwvi" path="res://assets/ui/icons/icon_back.png" id="3_back_icon"]
+[ext_resource type="Texture2D" uid="uid://dobqlhtuh42b4" path="res://assets/ui/icons/icon_cook.png" id="4_cook_icon"]
+[ext_resource type="Script" uid="uid://ngrlce3hg1vp" path="res://scripts/free_layout_slot.gd" id="free_slot"]
+[ext_resource type="Theme" uid="uid://d2p2r1cxjcf3x" path="res://assets/ui/theme/chrono_kitchen_theme.tres" id="theme_p33"]
+
+[node name="Orientation" type="Control" unique_id=219199907]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme_p33")
+script = ExtResource("1_orient")
+
+[node name="Background" type="ColorRect" parent="." unique_id=170872481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KitchenBackground" type="TextureRect" parent="Background" unique_id=1886021941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundDim" type="ColorRect" parent="Background" unique_id=1696491680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.08, 0.6)
+
+[node name="OrientationPanel" type="PanelContainer" parent="." unique_id=1253915500]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -250.0
+offset_right = 440.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPanelMain"
+
+[node name="EditableSlot_Margin" type="Control" parent="OrientationPanel" unique_id=1146798972]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="Margin" type="MarginContainer" parent="OrientationPanel/EditableSlot_Margin" unique_id=1001919324]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="EditableSlot_VBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin" unique_id=359801637]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="VBox" type="VBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox" unique_id=1144748501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="EditableSlot_HeaderHBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1229389575]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="HeaderHBox" type="HBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox" unique_id=1755882905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EditableSlot_TitleVBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox" unique_id=1448659052]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="TitleVBox" type="VBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_TitleVBox" unique_id=1065842492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="EditableSlot_TitleLabel" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_TitleVBox/TitleVBox" unique_id=1765684074]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="TitleLabel" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_TitleVBox/TitleVBox/EditableSlot_TitleLabel" unique_id=802008382]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 329.0
+offset_top = -12.0
+offset_right = 329.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoHeadlineLabel"
+theme_override_font_sizes/font_size = 18
+text = "HOW TO PLAY"
+
+[node name="EditableSlot_SubtitleLabel" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_TitleVBox/TitleVBox" unique_id=1539766281]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="SubtitleLabel" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_TitleVBox/TitleVBox/EditableSlot_SubtitleLabel" unique_id=446221523]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 284.0
+offset_top = 7.0
+offset_right = 284.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoMetadataLabel"
+theme_override_font_sizes/font_size = 12
+text = "Learn the kitchen before your first attempt."
+
+[node name="EditableSlot_SkipButton" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox" unique_id=1769315104]
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="SkipButton" type="Button" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_HeaderHBox/HeaderHBox/EditableSlot_SkipButton" unique_id=1020473981]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 38)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 139.0
+offset_top = -82.0
+offset_right = 139.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSecondaryButton"
+theme_override_font_sizes/font_size = 12
+text = "SKIP ORIENTATION"
+
+[node name="EditableSlot_ColumnsHBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=295326519]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("free_slot")
+
+[node name="ColumnsHBox" type="HBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox" unique_id=1595990074]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="EditableSlot_ActionsCard" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox" unique_id=1821606759]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="ActionsCard" type="PanelContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard" unique_id=349968300]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChronoPanelCards"
+
+[node name="EditableSlot_Margin" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard" unique_id=1792709292]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="Margin" type="MarginContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin" unique_id=395579923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="EditableSlot_VBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin" unique_id=120837492]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="VBox" type="VBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox" unique_id=935274906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="EditableSlot_ActionsHeader" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=585028796]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionsHeader" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionsHeader" unique_id=259392450]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 89.0
+offset_top = 11.0
+offset_right = -112.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "KITCHEN ACTIONS"
+
+[node name="EditableSlot_ActionPrep" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=470477561]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionPrep" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionPrep" unique_id=265868664]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• PREP: Prepare an ingredient; time stands still."
+autowrap_mode = 2
+
+[node name="EditableSlot_ActionWait" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=444143964]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionWait" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionWait" unique_id=293079905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• WAIT: Advance one turn; both ingredients age."
+autowrap_mode = 2
+
+[node name="EditableSlot_ActionCombine" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=2099190182]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionCombine" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionCombine" unique_id=1330233226]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• COMBINE: Mix prepped ingredients while their phases are valid."
+autowrap_mode = 2
+
+[node name="EditableSlot_ActionCook" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1074209860]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionCook" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionCook" unique_id=1024317958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• COOK: Calculate quality for the current recipe."
+autowrap_mode = 2
+
+[node name="EditableSlot_ActionRewind" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=636605574]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionRewind" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionRewind" unique_id=55667071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• REWIND: Undo one turn (costs 1 Chrono Energy)."
+autowrap_mode = 2
+
+[node name="EditableSlot_ActionCommit" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=143197790]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="ActionCommit" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_ActionsCard/ActionsCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ActionCommit" unique_id=748413605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "• COMMIT: Finish when recipe conditions and 100 quality are met."
+autowrap_mode = 2
+
+[node name="EditableSlot_StatesCard" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox" unique_id=1811401275]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("free_slot")
+
+[node name="StatesCard" type="PanelContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard" unique_id=1310892981]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ChronoPanelCards"
+
+[node name="EditableSlot_Margin" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard" unique_id=313163280]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="Margin" type="MarginContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin" unique_id=870834842]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="EditableSlot_VBox" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin" unique_id=893002866]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="VBox" type="VBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox" unique_id=861006966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 13.0
+offset_right = 2.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="EditableSlot_StatesHeader" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=473767314]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="StatesHeader" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_StatesHeader" unique_id=124079204]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 85.0
+offset_top = -2.0
+offset_right = -60.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSubheadlineLabel"
+theme_override_font_sizes/font_size = 14
+text = "INGREDIENT AGING STATES"
+
+[node name="EditableSlot_StateFresh" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=961340979]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="StateFresh" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_StateFresh" unique_id=529971841]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 15.0
+offset_right = -2.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 11
+text = "• FRESH (Turns 1-2): Recently harvested. Still early."
+autowrap_mode = 2
+
+[node name="EditableSlot_StateRested" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=106319850]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="StateRested" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_StateRested" unique_id=1753041118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 15.0
+offset_right = -2.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 11
+text = "• RESTED (Turns 3-4): Has aged a little. Target state for Mushroom!"
+autowrap_mode = 2
+
+[node name="EditableSlot_StateMature" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1884837487]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="StateMature" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_StateMature" unique_id=412581433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 15.0
+offset_right = -2.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 11
+text = "• MATURE (Turns 5-6): Ready for mature recipes. Target state for Radish!"
+autowrap_mode = 2
+
+[node name="EditableSlot_StateOvercooked" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=720002800]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="StateOvercooked" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_ColumnsHBox/ColumnsHBox/EditableSlot_StatesCard/StatesCard/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_StateOvercooked" unique_id=1205370222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 15.0
+offset_right = -2.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 11
+text = "• OVERCOOKED (Turn 7+): Aged too long. Ruined for the recipe."
+autowrap_mode = 2
+
+[node name="EditableSlot_NoticeLabel" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=1944966302]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="NoticeLabel" type="Label" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NoticeLabel" unique_id=685706404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -12.0
+offset_right = -11.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoBodyLabel"
+theme_override_font_sizes/font_size = 13
+text = "Important: Selecting an ingredient only changes selection. WAIT advances global time for both ingredients."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EditableSlot_NavRow" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox" unique_id=93178830]
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="NavRow" type="HBoxContainer" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow" unique_id=1733118566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="EditableSlot_BackButton" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow" unique_id=1528584743]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="BackButton" type="Button" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow/EditableSlot_BackButton" unique_id=1285917862]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -407.0
+offset_top = -10.0
+offset_right = -407.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoSecondaryButton"
+theme_override_font_sizes/font_size = 14
+text = " BACK"
+icon = ExtResource("3_back_icon")
+expand_icon = true
+
+[node name="EditableSlot_CookButton" type="Control" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow" unique_id=129320548]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+script = ExtResource("free_slot")
+
+[node name="CookButton" type="Button" parent="OrientationPanel/EditableSlot_Margin/Margin/EditableSlot_VBox/VBox/EditableSlot_NavRow/NavRow/EditableSlot_CookButton" unique_id=773081051]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -15.0
+offset_right = -18.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"ChronoPrimaryButton"
+theme_override_font_sizes/font_size = 15
+text = " LET'S COOK!"
+icon = ExtResource("4_cook_icon")
+expand_icon = true
+
+
